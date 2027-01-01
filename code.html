@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تخصيص اسم الهودي - Semi Senior 29</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Kaushan+Script&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 6px; text-align: center; }
+    .subtitle { font-size: 0.9rem; color: #94a3b8; text-align: center; margin-bottom: 20px; }
+    .preview-box {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background-color: #111827;
+      background-image:
+        linear-gradient(45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(-45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1f2937 75%),
+        linear-gradient(-45deg, transparent 75%, #1f2937 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+      padding: 12px;
+    }
+    canvas { width: 100%; height: 100%; object-fit: contain; }
+    .field { margin-bottom: 16px; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    label { font-size: 0.9rem; color: #cbd5e1; display: block; margin-bottom: 6px; }
+    .label-row label { margin-bottom: 0; }
+    .counter { font-size: 0.8rem; color: #94a3b8; }
+    .counter.limit { color: #f87171; font-weight: 700; }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #38bdf8; }
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      direction: ltr;
+    }
+    .phone-row select {
+      width: 175px;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      padding: 12px 8px;
+    }
+    .phone-row input {
+      flex: 1;
+      text-align: left;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 4px;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+    }
+    .msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
+    .msg.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>تخصيص اسم الهودي</h1>
+    <p class="subtitle">Semi Senior 29 • تطريز أبيض على خلفية شفافة</p>
+
+    <div class="preview-box">
+      <canvas id="previewCanvas" width="1600" height="800"></canvas>
+    </div>
+
+    <div class="field">
+      <label for="fontSelect">1. اختيار الخط</label>
+      <select id="fontSelect">
+        <option value="ruqaa">عربي — رقعة (Aref Ruqaa)</option>
+        <option value="english">إنجليزي — هاندرايتنج (Kaushan Script)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="nameInput">2. الاسم (حروف فقط، بدون أرقام أو إيموجي)</label>
+        <span id="charCounter" class="counter">0 / 16</span>
+      </div>
+      <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="16" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for="phoneInput">3. رقم الواتساب (استخدام مرة واحدة فقط)</label>
+      <div class="phone-row">
+        <select id="countryCode">
+          <option value="+20" selected>🇪🇬 مصر (+20)</option>
+          <option value="+966">🇸🇦 السعودية (+966)</option>
+          <option value="+971">🇦🇪 الإمارات (+971)</option>
+          <option value="+965">🇰🇼 الكويت (+965)</option>
+          <option value="+974">🇶🇦 قطر (+974)</option>
+          <option value="+973">🇧🇭 البحرين (+973)</option>
+          <option value="+968">🇴🇲 عمان (+968)</option>
+          <option value="+962">🇯🇴 الأردن (+962)</option>
+          <option value="+970">🇵🇸 فلسطين (+970)</option>
+          <option value="+961">🇱🇧 لبنان (+961)</option>
+          <option value="+964">🇮🇶 العراق (+964)</option>
+          <option value="+963">🇸🇾 سوريا (+963)</option>
+          <option value="+967">🇾🇪 اليمن (+967)</option>
+          <option value="+249">🇸🇩 السودان (+249)</option>
+          <option value="+218">🇱🇾 ليبيا (+218)</option>
+          <option value="+216">🇹🇳 تونس (+216)</option>
+          <option value="+213">🇩🇿 الجزائر (+213)</option>
+          <option value="+212">🇲🇦 المغرب (+212)</option>
+          <option value="+1">🇺🇸 أمريكا/كندا (+1)</option>
+          <option value="+44">🇬🇧 بريطانيا (+44)</option>
+          <option value="+49">🇩🇪 ألمانيا (+49)</option>
+          <option value="+33">🇫🇷 فرنسا (+33)</option>
+          <option value="+39">🇮🇹 إيطاليا (+39)</option>
+          <option value="+34">🇪🇸 إسبانيا (+34)</option>
+          <option value="+90">🇹🇷 تركيا (+90)</option>
+          <option value="+7">🇷🇺 روسيا (+7)</option>
+          <option value="+31">🇳🇱 هولندا (+31)</option>
+          <option value="+32">🇧🇪 بلجيكا (+32)</option>
+          <option value="+41">🇨🇭 سويسرا (+41)</option>
+          <option value="+46">🇸🇪 السويد (+46)</option>
+          <option value="+47">🇳🇴 النرويج (+47)</option>
+          <option value="+45">🇩🇰 الدنمارك (+45)</option>
+          <option value="+48">🇵🇱 بولندا (+48)</option>
+          <option value="+30">🇬🇷 اليونان (+30)</option>
+          <option value="+380">🇺🇦 أوكرانيا (+380)</option>
+          <option value="+61">🇦🇺 أستراليا (+61)</option>
+          <option value="+81">🇯🇵 اليابان (+81)</option>
+          <option value="+82">🇰🇷 كوريا الجنوبية (+82)</option>
+          <option value="+86">🇨🇳 الصين (+86)</option>
+          <option value="+91">🇮🇳 الهند (+91)</option>
+          <option value="+92">🇵🇰 باكستان (+92)</option>
+          <option value="+60">🇲🇾 ماليزيا (+60)</option>
+          <option value="+62">🇮🇩 إندونيسيا (+62)</option>
+          <option value="+63">🇵🇭 الفلبين (+63)</option>
+          <option value="+27">🇿🇦 جنوب أفريقيا (+27)</option>
+          <option value="+234">🇳🇬 نيجيريا (+234)</option>
+          <option value="+254">🇰🇪 كينيا (+254)</option>
+          <option value="+55">🇧🇷 البرازيل (+55)</option>
+        </select>
+        <input type="tel" id="phoneInput" placeholder="1012345678" maxlength="15" inputmode="numeric" />
+      </div>
+    </div>
+
+    <button id="submitBtn">تأكيد وإرسال الطلب</button>
+    <div id="statusMsg" class="msg"></div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZT6rDDNcXcz7Yxzl-HLBhSHe8Gb_ZDWuqbAzlecmbNTNfpFwuSjiuuYsfgy1QCBXl/exec';
+    const MAX_NAME_LEN = 16;
+
+    const nameInput = document.getElementById('nameInput');
+    const fontSelect = document.getElementById('fontSelect');
+    const countryCode = document.getElementById('countryCode');
+    const phoneInput = document.getElementById('phoneInput');
+    const charCounter = document.getElementById('charCounter');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const canvas = document.getElementById('previewCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function showMessage(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.style.display = 'block';
+      statusMsg.className = 'msg ' + type;
+    }
+
+    function clearMessage() {
+      statusMsg.textContent = '';
+      statusMsg.style.display = 'none';
+      statusMsg.className = 'msg';
+    }
+
+    function updateCounter() {
+      const len = nameInput.value.length;
+      charCounter.textContent = `${len} / ${MAX_NAME_LEN}`;
+      charCounter.classList.toggle('limit', len >= MAX_NAME_LEN);
+    }
+
+    function sanitizeName(value) {
+      return value.replace(/[^\u0600-\u06FFa-zA-Z\s]/g, '').slice(0, MAX_NAME_LEN);
+    }
+
+    function renderCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rawName = nameInput.value.trim();
+      const isEnglish = fontSelect.value === 'english';
+      const text = rawName || (isEnglish ? 'AHMED' : 'أحمد');
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.direction = isEnglish ? 'ltr' : 'rtl';
+
+      let fontSize = isEnglish ? 260 : 280;
+      const fontFamily = isEnglish ? "'Kaushan Script', cursive" : "'Aref Ruqaa', serif";
+
+      do {
+        ctx.font = `700 ${fontSize}px ${fontFamily}`;
+        if (ctx.measureText(text).width <= 1420 || fontSize <= 80) break;
+        fontSize -= 10;
+      } while (true);
+
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    }
+
+    nameInput.addEventListener('input', () => {
+      const cleaned = sanitizeName(nameInput.value);
+      if (nameInput.value !== cleaned) nameInput.value = cleaned;
+      updateCounter();
+      renderCanvas();
+    });
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '');
+    });
+
+    fontSelect.addEventListener('change', renderCanvas);
+    document.fonts.ready.then(() => {
+      updateCounter();
+      renderCanvas();
+    });
+
+    submitBtn.addEventListener('click', async () => {
+      const name = nameInput.value.trim().replace(/\s+/g, ' ');
+      const fontKey = fontSelect.value;
+      const isEnglish = fontKey === 'english';
+      const fontLabel = isEnglish ? 'إنجليزي - Kaushan Script' : 'عربي - رقعة';
+
+      if (!name) return showMessage('من فضلك اكتب الاسم أولاً.', 'error');
+      if (name.length < 2) return showMessage('الاسم قصير جداً (حرفين على الأقل).', 'error');
+      if (name.length > MAX_NAME_LEN) return showMessage(`الحد الأقصى للاسم هو ${MAX_NAME_LEN} حرف.`, 'error');
+
+      const hasArabic = /[\u0600-\u06FF]/.test(name);
+      const hasEnglish = /[a-zA-Z]/.test(name);
+      if (!isEnglish && hasEnglish) {
+        return showMessage('أنت مختار خط عربي (رقعة)، من فضلك اكتب الاسم بالعربي أو غيّر الخط للإنجليزي.', 'error');
+      }
+      if (isEnglish && hasArabic) {
+        return showMessage('أنت مختار خط إنجليزي، من فضلك اكتب الاسم بالإنجليزي أو غيّر الخط للعربي.', 'error');
+      }
+
+      const localDigits = phoneInput.value.replace(/\D/g, '').replace(/^0+/, '');
+      if (localDigits.length < 7 || localDigits.length > 13) {
+        return showMessage('من فضلك اكتب رقم واتساب صحيح (بدون مسافات أو رموز).', 'error');
+      }
+      const fullPhone = countryCode.value + localDigits;
+
+      renderCanvas();
+      const imageBase64 = canvas.toDataURL('image/png');
+      const safeName = name.replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
+      const filename = `${safeName}_${fullPhone.replace('+', '')}.png`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الإرسال...';
+      clearMessage();
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            name,
+            phone: fullPhone,
+            font: fontLabel,
+            threadName: 'أبيض',
+            icon: 'بدون',
+            filename,
+            imageBase64
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.status === 'duplicate') {
+          showMessage('رقم الواتساب ده مسجل بالفعل! لا يمكن التسجيل بنفس الرقم مرتين.', 'error');
+        } else if (data.status === 'success') {
+          showMessage('تم إرسال طلبك بنجاح! شكراً لك.', 'success');
+          nameInput.value = '';
+          phoneInput.value = '';
+          updateCounter();
+          renderCanvas();
+        } else {
+          showMessage('حدث خطأ أثناء الإرسال: ' + (data.message || 'حاول مرة أخرى'), 'error');
+        }
+      } catch (err) {
+        showMessage('تعذر الاتصال بالسيرفر، تأكد من اتصال الإنترنت وحاول مرة أخرى.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'تأكيد وإرسال الطلب';
+      }
+    });
+  </script>
+</body>
+</html>
