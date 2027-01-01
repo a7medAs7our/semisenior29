@@ -34,15 +34,9 @@
       width: 100%;
       height: 220px;
       border-radius: 12px;
-      border: 1px solid #475569;
-      background-color: #111827;
-      background-image:
-        linear-gradient(45deg, #1f2937 25%, transparent 25%),
-        linear-gradient(-45deg, #1f2937 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1f2937 75%),
-        linear-gradient(-45deg, transparent 75%, #1f2937 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid #065f46;
+      background-color: #046307; /* Emerald Green للمعاينة فقط */
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -64,7 +58,7 @@
     .counter.limit { color: #f87171; font-weight: 700; }
     input, select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 10px;
       border: 1px solid #475569;
       background: #0f172a;
@@ -73,41 +67,43 @@
       font-size: 1rem;
       outline: none;
     }
-    input:focus, select:focus { border-color: #38bdf8; }
+    input:focus, select:focus { border-color: #34d399; }
     .phone-row {
       display: flex;
       gap: 8px;
       direction: ltr;
     }
     .phone-row select {
-      width: 175px;
+      width: 165px;
       flex-shrink: 0;
       font-size: 0.9rem;
-      padding: 12px 8px;
+      padding: 13px 8px;
     }
     .phone-row input {
       flex: 1;
       text-align: left;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
     }
     button {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       border: none;
       border-radius: 10px;
-      background: #2563eb;
+      background: #059669;
       color: #fff;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
-      margin-top: 4px;
+      margin-top: 6px;
     }
-    button:hover { background: #1d4ed8; }
+    button:hover { background: #047857; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .msg {
       margin-top: 14px;
-      padding: 12px;
+      padding: 13px;
       border-radius: 10px;
       font-size: 0.95rem;
       text-align: center;
@@ -115,12 +111,18 @@
     }
     .msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
     .msg.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px; }
+      .phone-row select { width: 145px; font-size: 0.85rem; }
+      .preview-box { height: 190px; }
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>تخصيص اسم الهودي</h1>
-    <p class="subtitle">Semi Senior 29 • تطريز أبيض على خلفية شفافة</p>
+    <p class="subtitle">Semi Senior 29 • تطريز أبيض (معاينة على Emerald Green)</p>
 
     <div class="preview-box">
       <canvas id="previewCanvas" width="1600" height="800"></canvas>
@@ -221,6 +223,7 @@
       statusMsg.textContent = text;
       statusMsg.style.display = 'block';
       statusMsg.className = 'msg ' + type;
+      statusMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function clearMessage() {
@@ -240,6 +243,7 @@
     }
 
     function renderCanvas() {
+      // مسح الخلفية تماماً لتبقى شفافة 100% عند الحفظ PNG
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const rawName = nameInput.value.trim();
       const isEnglish = fontSelect.value === 'english';
@@ -303,6 +307,15 @@
         return showMessage('من فضلك اكتب رقم واتساب صحيح (بدون مسافات أو رموز).', 'error');
       }
       const fullPhone = countryCode.value + localDigits;
+
+      const confirmed = confirm(
+        `تأكيد بيانات الطلب:\n\n` +
+        `• الاسم: ${name}\n` +
+        `• الخط: ${fontLabel}\n` +
+        `• رقم الواتساب: ${fullPhone}\n\n` +
+        `تنبيه: لا يمكن التسجيل بنفس الرقم أو التعديل بعد الإرسال.\nهل تريد المتابعة؟`
+      );
+      if (!confirmed) return;
 
       renderCanvas();
       const imageBase64 = canvas.toDataURL('image/png');
