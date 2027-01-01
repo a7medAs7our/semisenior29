@@ -6,78 +6,149 @@
   <title>تخصيص اسم الهودي - Semi Senior 29</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Kaushan+Script&display=swap" rel="stylesheet" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Kaushan+Script&display=swap" as="style" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #f4f4f2;
+      color: #111827;
       min-height: 100vh;
+    }
+
+    /* Split-Screen Layout */
+    .split-wrapper {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      min-height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Right Pane: Hoodie Preview */
+    .preview-pane {
+      background: #e9e9e7;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 40px 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
     }
-    .card {
-      width: 100%;
-      max-width: 580px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    .brand-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #046307;
+      background: rgba(4, 99, 7, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
-    h1 { font-size: 1.45rem; margin-bottom: 6px; text-align: center; }
-    .subtitle { font-size: 0.9rem; color: #94a3b8; text-align: center; margin-bottom: 20px; }
-    .preview-box {
+    .hoodie-stage {
+      position: relative;
       width: 100%;
-      height: 220px;
-      border-radius: 12px;
-      border: 1px solid #065f46;
-      background-color: #046307; /* Emerald Green للمعاينة فقط */
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
+      max-width: 440px;
+      line-height: 0;
+      border-radius: 20px;
       overflow: hidden;
-      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
     }
-    canvas { width: 100%; height: 100%; object-fit: contain; }
-    .field { margin-bottom: 16px; }
+    .hoodie-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Transparent Canvas positioned in the middle of the chest */
+    canvas {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42%;
+      height: auto;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0.94;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Left Pane: Form */
+    .form-pane {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 40px;
+    }
+    .form-inner {
+      width: 100%;
+      max-width: 440px;
+    }
+    .form-header {
+      margin-bottom: 28px;
+    }
+    .form-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .form-header p {
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    .field { margin-bottom: 22px; }
     .label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
     }
-    label { font-size: 0.9rem; color: #cbd5e1; display: block; margin-bottom: 6px; }
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #334155;
+      display: block;
+      margin-bottom: 6px;
+    }
     .label-row label { margin-bottom: 0; }
-    .counter { font-size: 0.8rem; color: #94a3b8; }
-    .counter.limit { color: #f87171; font-weight: 700; }
+    .counter { font-size: 0.78rem; color: #94a3b8; font-weight: 600; }
+    .counter.limit { color: #dc2626; font-weight: 800; }
+
     input, select {
       width: 100%;
-      padding: 13px 14px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
+      padding: 12px 4px;
+      border: none;
+      border-bottom: 2px solid #e2e8f0;
+      border-radius: 0;
+      background: transparent;
+      color: #0f172a;
       font-family: inherit;
       font-size: 1rem;
       outline: none;
+      transition: border-color 0.2s ease;
     }
-    input:focus, select:focus { border-color: #34d399; }
+    input::placeholder { color: #94a3b8; }
+    input:focus, select:focus { border-bottom-color: #046307; }
+    select { cursor: pointer; }
+
     .phone-row {
       display: flex;
-      gap: 8px;
+      gap: 12px;
       direction: ltr;
     }
     .phone-row select {
-      width: 165px;
+      width: 155px;
       flex-shrink: 0;
       font-size: 0.9rem;
-      padding: 13px 8px;
     }
     .phone-row input {
       flex: 1;
@@ -85,131 +156,304 @@
       font-size: 1.05rem;
       letter-spacing: 0.5px;
     }
-    button {
+
+    .submit-btn {
       width: 100%;
-      padding: 15px;
+      padding: 16px;
       border: none;
-      border-radius: 10px;
-      background: #059669;
-      color: #fff;
+      border-radius: 12px;
+      background: #046307;
+      color: #ffffff;
       font-family: inherit;
       font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
-      margin-top: 6px;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(4, 99, 7, 0.22);
     }
-    button:hover { background: #047857; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .submit-btn:hover { background: #034e05; }
+    .submit-btn:active { transform: scale(0.99); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+
     .msg {
-      margin-top: 14px;
-      padding: 13px;
+      margin-top: 16px;
+      padding: 13px 16px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       text-align: center;
       display: none;
     }
-    .msg.error { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; }
-    .msg.success { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid #22c55e; color: #86efac; }
+    .msg.error { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+    .msg.success { display: block; background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
 
-    @media (max-width: 480px) {
-      .card { padding: 18px; }
-      .phone-row select { width: 145px; font-size: 0.85rem; }
-      .preview-box { height: 190px; }
+    /* Custom Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    .modal-box h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #046307;
+    }
+    .modal-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: right;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+    .modal-details span { color: #64748b; }
+    .modal-note {
+      font-size: 0.84rem;
+      color: #b91c1c;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirm { background: #046307; color: #ffffff; }
+    .btn-confirm:hover { background: #034e05; }
+    .btn-cancel { background: #f1f5f9; color: #334155; }
+    .btn-cancel:hover { background: #e2e8f0; }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .split-wrapper { grid-template-columns: 1fr; }
+      .preview-pane {
+        position: static;
+        height: auto;
+        padding: 28px 16px 20px;
+      }
+      .hoodie-stage { max-width: 300px; }
+      .form-pane {
+        padding: 28px 22px 44px;
+        border-radius: 24px 24px 0 0;
+        margin-top: -12px;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .form-header h1 { font-size: 1.55rem; }
+      .phone-row select { width: 140px; font-size: 0.85rem; }
+      .modal-actions { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>تخصيص اسم الهودي</h1>
-    <p class="subtitle">Semi Senior 29 • تطريز أبيض (معاينة على Emerald Green)</p>
-
-    <div class="preview-box">
-      <canvas id="previewCanvas" width="1600" height="800"></canvas>
-    </div>
-
-    <div class="field">
-      <label for="fontSelect">1. اختيار الخط</label>
-      <select id="fontSelect">
-        <option value="ruqaa">عربي — رقعة (Aref Ruqaa)</option>
-        <option value="english">إنجليزي — هاندرايتنج (Kaushan Script)</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <div class="label-row">
-        <label for="nameInput">2. الاسم (حروف فقط، بدون أرقام أو إيموجي)</label>
-        <span id="charCounter" class="counter">0 / 16</span>
+  <div class="split-wrapper">
+    <!-- Right Pane: Hoodie Photo + Live Transparent Canvas -->
+    <section class="preview-pane">
+      <div class="brand-tag">Semi Senior 29</div>
+      <div class="hoodie-stage">
+        <img src="hoodie.jpg" alt="هودي Semi Senior 29" class="hoodie-img" />
+        <canvas id="previewCanvas" width="1600" height="800"></canvas>
       </div>
-      <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="16" autocomplete="off" />
-    </div>
+    </section>
 
-    <div class="field">
-      <label for="phoneInput">3. رقم الواتساب (استخدام مرة واحدة فقط)</label>
-      <div class="phone-row">
-        <select id="countryCode">
-          <option value="+20" selected>🇪🇬 مصر (+20)</option>
-          <option value="+966">🇸🇦 السعودية (+966)</option>
-          <option value="+971">🇦🇪 الإمارات (+971)</option>
-          <option value="+965">🇰🇼 الكويت (+965)</option>
-          <option value="+974">🇶🇦 قطر (+974)</option>
-          <option value="+973">🇧🇭 البحرين (+973)</option>
-          <option value="+968">🇴🇲 عمان (+968)</option>
-          <option value="+962">🇯🇴 الأردن (+962)</option>
-          <option value="+970">🇵🇸 فلسطين (+970)</option>
-          <option value="+961">🇱🇧 لبنان (+961)</option>
-          <option value="+964">🇮🇶 العراق (+964)</option>
-          <option value="+963">🇸🇾 سوريا (+963)</option>
-          <option value="+967">🇾🇪 اليمن (+967)</option>
-          <option value="+249">🇸🇩 السودان (+249)</option>
-          <option value="+218">🇱🇾 ليبيا (+218)</option>
-          <option value="+216">🇹🇳 تونس (+216)</option>
-          <option value="+213">🇩🇿 الجزائر (+213)</option>
-          <option value="+212">🇲🇦 المغرب (+212)</option>
-          <option value="+1">🇺🇸 أمريكا/كندا (+1)</option>
-          <option value="+44">🇬🇧 بريطانيا (+44)</option>
-          <option value="+49">🇩🇪 ألمانيا (+49)</option>
-          <option value="+33">🇫🇷 فرنسا (+33)</option>
-          <option value="+39">🇮🇹 إيطاليا (+39)</option>
-          <option value="+34">🇪🇸 إسبانيا (+34)</option>
-          <option value="+90">🇹🇷 تركيا (+90)</option>
-          <option value="+7">🇷🇺 روسيا (+7)</option>
-          <option value="+31">🇳🇱 هولندا (+31)</option>
-          <option value="+32">🇧🇪 بلجيكا (+32)</option>
-          <option value="+41">🇨🇭 سويسرا (+41)</option>
-          <option value="+46">🇸🇪 السويد (+46)</option>
-          <option value="+47">🇳🇴 النرويج (+47)</option>
-          <option value="+45">🇩🇰 الدنمارك (+45)</option>
-          <option value="+48">🇵🇱 بولندا (+48)</option>
-          <option value="+30">🇬🇷 اليونان (+30)</option>
-          <option value="+380">🇺🇦 أوكرانيا (+380)</option>
-          <option value="+61">🇦🇺 أستراليا (+61)</option>
-          <option value="+81">🇯🇵 اليابان (+81)</option>
-          <option value="+82">🇰🇷 كوريا الجنوبية (+82)</option>
-          <option value="+86">🇨🇳 الصين (+86)</option>
-          <option value="+91">🇮🇳 الهند (+91)</option>
-          <option value="+92">🇵🇰 باكستان (+92)</option>
-          <option value="+60">🇲🇾 ماليزيا (+60)</option>
-          <option value="+62">🇮🇩 إندونيسيا (+62)</option>
-          <option value="+63">🇵🇭 الفلبين (+63)</option>
-          <option value="+27">🇿🇦 جنوب أفريقيا (+27)</option>
-          <option value="+234">🇳🇬 نيجيريا (+234)</option>
-          <option value="+254">🇰🇪 كينيا (+254)</option>
-          <option value="+55">🇧🇷 البرازيل (+55)</option>
-        </select>
-        <input type="tel" id="phoneInput" placeholder="1012345678" maxlength="15" inputmode="numeric" />
+    <!-- Left Pane: Form -->
+    <section class="form-pane">
+      <div class="form-inner">
+        <div class="form-header">
+          <h1>تخصيص اسم الهودي</h1>
+          <p>اكتب بياناتك بدقة — التسجيل مرة واحدة لكل طالب (ID / واتساب).</p>
+        </div>
+
+        <div class="field">
+          <label for="fontSelect">1. اختيار الخط</label>
+          <select id="fontSelect">
+            <option value="ruqaa">عربي — رقعة (Aref Ruqaa)</option>
+            <option value="english">إنجليزي — هاندرايتنج (Kaushan Script)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="nameInput">2. الاسم (حروف عربية فقط)</label>
+            <span id="charCounter" class="counter">0 / 16</span>
+          </div>
+          <input type="text" id="nameInput" placeholder="اكتب اسمك بالعربي..." maxlength="16" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="studentIdInput">3. الكود الجامعي (ID - 9 أرقام)</label>
+          <input type="text" id="studentIdInput" placeholder="مثال: 200050000" maxlength="9" inputmode="numeric" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="phoneInput">4. رقم الواتساب</label>
+          <div class="phone-row">
+            <select id="countryCode">
+              <option value="+20" selected>🇪🇬 مصر (+20)</option>
+              <option value="+966">🇸🇦 السعودية (+966)</option>
+              <option value="+971">🇦🇪 الإمارات (+971)</option>
+              <option value="+965">🇰🇼 الكويت (+965)</option>
+              <option value="+974">🇶🇦 قطر (+974)</option>
+              <option value="+973">🇧🇭 البحرين (+973)</option>
+              <option value="+968">🇴🇲 عمان (+968)</option>
+              <option value="+962">🇯🇴 الأردن (+962)</option>
+              <option value="+970">🇵🇸 فلسطين (+970)</option>
+              <option value="+961">🇱🇧 لبنان (+961)</option>
+              <option value="+964">🇮🇶 العراق (+964)</option>
+              <option value="+963">🇸🇾 سوريا (+963)</option>
+              <option value="+967">🇾🇪 اليمن (+967)</option>
+              <option value="+249">🇸🇩 السودان (+249)</option>
+              <option value="+218">🇱🇾 ليبيا (+218)</option>
+              <option value="+216">🇹🇳 تونس (+216)</option>
+              <option value="+213">🇩🇿 الجزائر (+213)</option>
+              <option value="+212">🇲🇦 المغرب (+212)</option>
+              <option value="+1">🇺🇸 أمريكا/كندا (+1)</option>
+              <option value="+44">🇬🇧 بريطانيا (+44)</option>
+              <option value="+49">🇩🇪 ألمانيا (+49)</option>
+              <option value="+33">🇫🇷 فرنسا (+33)</option>
+              <option value="+39">🇮🇹 إيطاليا (+39)</option>
+              <option value="+34">🇪🇸 إسبانيا (+34)</option>
+              <option value="+90">🇹🇷 تركيا (+90)</option>
+              <option value="+7">🇷🇺 روسيا (+7)</option>
+              <option value="+31">🇳🇱 هولندا (+31)</option>
+              <option value="+32">🇧🇪 بلجيكا (+32)</option>
+              <option value="+41">🇨🇭 سويسرا (+41)</option>
+              <option value="+46">🇸🇪 السويد (+46)</option>
+              <option value="+47">🇳🇴 النرويج (+47)</option>
+              <option value="+45">🇩🇰 الدنمارك (+45)</option>
+              <option value="+48">🇵🇱 بولندا (+48)</option>
+              <option value="+30">🇬🇷 اليونان (+30)</option>
+              <option value="+380">🇺🇦 أوكرانيا (+380)</option>
+              <option value="+61">🇦🇺 أستراليا (+61)</option>
+              <option value="+81">🇯🇵 اليابان (+81)</option>
+              <option value="+82">🇰🇷 كوريا الجنوبية (+82)</option>
+              <option value="+86">🇨🇳 الصين (+86)</option>
+              <option value="+91">🇮🇳 الهند (+91)</option>
+              <option value="+92">🇵🇰 باكستان (+92)</option>
+              <option value="+60">🇲🇾 ماليزيا (+60)</option>
+              <option value="+62">🇮🇩 إندونيسيا (+62)</option>
+              <option value="+63">🇵🇭 الفلبين (+63)</option>
+              <option value="+27">🇿🇦 جنوب أفريقيا (+27)</option>
+              <option value="+234">🇳🇬 نيجيريا (+234)</option>
+              <option value="+254">🇰🇪 كينيا (+254)</option>
+              <option value="+55">🇧🇷 البرازيل (+55)</option>
+            </select>
+            <input type="tel" id="phoneInput" placeholder="01012345678" maxlength="11" inputmode="numeric" />
+          </div>
+        </div>
+
+        <button type="button" id="submitBtn" class="submit-btn">مراجعة وتأكيد الطلب</button>
+        <div id="statusMsg" class="msg"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2>تأكيد بيانات الطلب</h2>
+      <div class="modal-details">
+        <div><span>الاسم:</span> <strong id="mName"></strong></div>
+        <div><span>الخط:</span> <strong id="mFont"></strong></div>
+        <div><span>الكود الجامعي:</span> <strong id="mId"></strong></div>
+        <div><span>الواتساب:</span> <strong id="mPhone" dir="ltr"></strong></div>
+      </div>
+      <p class="modal-note">تنبيه: لا يمكن التسجيل بنفس الرقم أو الـ ID أو التعديل بعد الإرسال.</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmSendBtn" class="btn-confirm">تأكيد وإرسال</button>
+        <button type="button" id="cancelModalBtn" class="btn-cancel">رجوع للتعديل</button>
       </div>
     </div>
-
-    <button id="submitBtn">تأكيد وإرسال الطلب</button>
-    <div id="statusMsg" class="msg"></div>
   </div>
 
   <script>
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxZT6rDDNcXcz7Yxzl-HLBhSHe8Gb_ZDWuqbAzlecmbNTNfpFwuSjiuuYsfgy1QCBXl/exec';
     const MAX_NAME_LEN = 16;
+    const REQUIRED_ID_LEN = 9;
+
+    // عدد أرقام الموبايل الفعلية (بعد إزالة الصفر الأول إن وُجد)
+    const COUNTRY_PHONE_RULES = {
+      '+20':  { min: 10, max: 10, placeholder: '01012345678', name: 'مصر' },
+      '+966': { min: 9,  max: 9,  placeholder: '0512345678',  name: 'السعودية' },
+      '+971': { min: 9,  max: 9,  placeholder: '0501234567',  name: 'الإمارات' },
+      '+965': { min: 8,  max: 8,  placeholder: '51234567',    name: 'الكويت' },
+      '+974': { min: 8,  max: 8,  placeholder: '33123456',    name: 'قطر' },
+      '+973': { min: 8,  max: 8,  placeholder: '36123456',    name: 'البحرين' },
+      '+968': { min: 8,  max: 8,  placeholder: '91234567',    name: 'عمان' },
+      '+962': { min: 9,  max: 9,  placeholder: '0791234567',  name: 'الأردن' },
+      '+970': { min: 9,  max: 9,  placeholder: '0599123456',  name: 'فلسطين' },
+      '+961': { min: 7,  max: 8,  placeholder: '71123456',    name: 'لبنان' },
+      '+964': { min: 10, max: 10, placeholder: '07701234567', name: 'العراق' },
+      '+963': { min: 9,  max: 9,  placeholder: '0944123456',  name: 'سوريا' },
+      '+967': { min: 9,  max: 9,  placeholder: '771234567',   name: 'اليمن' },
+      '+249': { min: 9,  max: 9,  placeholder: '0912345678',  name: 'السودان' },
+      '+218': { min: 9,  max: 9,  placeholder: '0912345678',  name: 'ليبيا' },
+      '+216': { min: 8,  max: 8,  placeholder: '20123456',    name: 'تونس' },
+      '+213': { min: 9,  max: 9,  placeholder: '0551234567',  name: 'الجزائر' },
+      '+212': { min: 9,  max: 9,  placeholder: '0612345678',  name: 'المغرب' },
+      '+1':   { min: 10, max: 10, placeholder: '2025550123',  name: 'أمريكا/كندا' },
+      '+44':  { min: 10, max: 10, placeholder: '07700900123', name: 'بريطانيا' },
+      '+49':  { min: 10, max: 11, placeholder: '015123456789',name: 'ألمانيا' },
+      '+33':  { min: 9,  max: 9,  placeholder: '0612345678',  name: 'فرنسا' },
+      '+39':  { min: 9,  max: 10, placeholder: '3123456789',  name: 'إيطاليا' },
+      '+34':  { min: 9,  max: 9,  placeholder: '612345678',   name: 'إسبانيا' },
+      '+90':  { min: 10, max: 10, placeholder: '05321234567', name: 'تركيا' },
+      '+7':   { min: 10, max: 10, placeholder: '9123456789',  name: 'روسيا' },
+      '+31':  { min: 9,  max: 9,  placeholder: '0612345678',  name: 'هولندا' },
+      '+32':  { min: 9,  max: 9,  placeholder: '0470123456',  name: 'بلجيكا' },
+      '+41':  { min: 9,  max: 9,  placeholder: '0781234567',  name: 'سويسرا' },
+      '+46':  { min: 9,  max: 9,  placeholder: '0701234567',  name: 'السويد' },
+      '+47':  { min: 8,  max: 8,  placeholder: '41234567',    name: 'النرويج' },
+      '+45':  { min: 8,  max: 8,  placeholder: '20123456',    name: 'الدنمارك' },
+      '+48':  { min: 9,  max: 9,  placeholder: '501234567',   name: 'بولندا' },
+      '+30':  { min: 10, max: 10, placeholder: '6912345678',  name: 'اليونان' },
+      '+380': { min: 9,  max: 9,  placeholder: '0501234567',  name: 'أوكرانيا' },
+      '+61':  { min: 9,  max: 9,  placeholder: '0412345678',  name: 'أستراليا' },
+      '+81':  { min: 10, max: 10, placeholder: '09012345678', name: 'اليابان' },
+      '+82':  { min: 9,  max: 10, placeholder: '01012345678', name: 'كوريا الجنوبية' },
+      '+86':  { min: 11, max: 11, placeholder: '13812345678', name: 'الصين' },
+      '+91':  { min: 10, max: 10, placeholder: '9876543210',  name: 'الهند' },
+      '+92':  { min: 10, max: 10, placeholder: '03001234567', name: 'باكستان' },
+      '+60':  { min: 9,  max: 10, placeholder: '0123456789',  name: 'ماليزيا' },
+      '+62':  { min: 9,  max: 12, placeholder: '081234567890',name: 'إندونيسيا' },
+      '+63':  { min: 10, max: 10, placeholder: '09171234567', name: 'الفلبين' },
+      '+27':  { min: 9,  max: 9,  placeholder: '0821234567',  name: 'جنوب أفريقيا' },
+      '+234': { min: 10, max: 10, placeholder: '08021234567', name: 'نيجيريا' },
+      '+254': { min: 9,  max: 9,  placeholder: '0712345678',  name: 'كينيا' },
+      '+55':  { min: 10, max: 11, placeholder: '11987654321', name: 'البرازيل' }
+    };
 
     const nameInput = document.getElementById('nameInput');
+    const nameLabel = document.querySelector('label[for="nameInput"]');
+    const studentIdInput = document.getElementById('studentIdInput');
     const fontSelect = document.getElementById('fontSelect');
     const countryCode = document.getElementById('countryCode');
     const phoneInput = document.getElementById('phoneInput');
@@ -218,6 +462,31 @@
     const statusMsg = document.getElementById('statusMsg');
     const canvas = document.getElementById('previewCanvas');
     const ctx = canvas.getContext('2d');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmSendBtn = document.getElementById('confirmSendBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const mName = document.getElementById('mName');
+    const mFont = document.getElementById('mFont');
+    const mId = document.getElementById('mId');
+    const mPhone = document.getElementById('mPhone');
+
+    let pendingPayload = null;
+
+    function getPhoneRule() {
+      return COUNTRY_PHONE_RULES[countryCode.value] || { min: 7, max: 12, placeholder: '01012345678', name: '' };
+    }
+
+    // السماح بكتابة الصفر الأول عادي بزيادة الحد الأقصى بمقدار +1
+    function applyPhoneRule() {
+      const rule = getPhoneRule();
+      const inputMax = rule.max + 1;
+      phoneInput.maxLength = inputMax;
+      phoneInput.placeholder = rule.placeholder;
+      if (phoneInput.value.length > inputMax) {
+        phoneInput.value = phoneInput.value.slice(0, inputMax);
+      }
+    }
 
     function showMessage(text, type) {
       statusMsg.textContent = text;
@@ -239,11 +508,34 @@
     }
 
     function sanitizeName(value) {
-      return value.replace(/[^\u0600-\u06FFa-zA-Z\s]/g, '').slice(0, MAX_NAME_LEN);
+      const isEnglish = fontSelect.value === 'english';
+      if (isEnglish) {
+        return value.replace(/[^a-zA-Z\s]/g, '').slice(0, MAX_NAME_LEN);
+      } else {
+        return value.replace(/[^\u0600-\u06FF\s]/g, '').slice(0, MAX_NAME_LEN);
+      }
+    }
+
+    function syncInputLanguage() {
+      const isEnglish = fontSelect.value === 'english';
+      if (isEnglish) {
+        nameLabel.textContent = '2. الاسم (حروف إنجليزية فقط)';
+        nameInput.placeholder = 'Write your name in English...';
+        nameInput.dir = 'ltr';
+      } else {
+        nameLabel.textContent = '2. الاسم (حروف عربية فقط)';
+        nameInput.placeholder = 'اكتب اسمك بالعربي...';
+        nameInput.dir = 'rtl';
+      }
+      const cleaned = sanitizeName(nameInput.value);
+      if (nameInput.value !== cleaned) {
+        nameInput.value = cleaned;
+      }
+      updateCounter();
+      renderCanvas();
     }
 
     function renderCanvas() {
-      // مسح الخلفية تماماً لتبقى شفافة 100% عند الحفظ PNG
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const rawName = nameInput.value.trim();
       const isEnglish = fontSelect.value === 'english';
@@ -266,6 +558,19 @@
       ctx.fillText(text, canvas.width / 2, canvas.height / 2);
     }
 
+    async function initFontsAndCanvas() {
+      updateCounter();
+      applyPhoneRule();
+      try {
+        await Promise.all([
+          document.fonts.load("700 280px 'Aref Ruqaa'"),
+          document.fonts.load("700 260px 'Kaushan Script'")
+        ]);
+        await document.fonts.ready;
+      } catch (e) {}
+      syncInputLanguage();
+    }
+
     nameInput.addEventListener('input', () => {
       const cleaned = sanitizeName(nameInput.value);
       if (nameInput.value !== cleaned) nameInput.value = cleaned;
@@ -273,18 +578,23 @@
       renderCanvas();
     });
 
+    studentIdInput.addEventListener('input', () => {
+      studentIdInput.value = studentIdInput.value.replace(/\D/g, '').slice(0, REQUIRED_ID_LEN);
+    });
+
+    countryCode.addEventListener('change', applyPhoneRule);
+
     phoneInput.addEventListener('input', () => {
-      phoneInput.value = phoneInput.value.replace(/\D/g, '');
+      const rule = getPhoneRule();
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, rule.max + 1);
     });
 
-    fontSelect.addEventListener('change', renderCanvas);
-    document.fonts.ready.then(() => {
-      updateCounter();
-      renderCanvas();
-    });
+    fontSelect.addEventListener('change', syncInputLanguage);
+    initFontsAndCanvas();
 
-    submitBtn.addEventListener('click', async () => {
+    submitBtn.addEventListener('click', () => {
       const name = nameInput.value.trim().replace(/\s+/g, ' ');
+      const studentId = studentIdInput.value.trim();
       const fontKey = fontSelect.value;
       const isEnglish = fontKey === 'english';
       const fontLabel = isEnglish ? 'إنجليزي - Kaushan Script' : 'عربي - رقعة';
@@ -293,34 +603,50 @@
       if (name.length < 2) return showMessage('الاسم قصير جداً (حرفين على الأقل).', 'error');
       if (name.length > MAX_NAME_LEN) return showMessage(`الحد الأقصى للاسم هو ${MAX_NAME_LEN} حرف.`, 'error');
 
-      const hasArabic = /[\u0600-\u06FF]/.test(name);
-      const hasEnglish = /[a-zA-Z]/.test(name);
-      if (!isEnglish && hasEnglish) {
-        return showMessage('أنت مختار خط عربي (رقعة)، من فضلك اكتب الاسم بالعربي أو غيّر الخط للإنجليزي.', 'error');
-      }
-      if (isEnglish && hasArabic) {
-        return showMessage('أنت مختار خط إنجليزي، من فضلك اكتب الاسم بالإنجليزي أو غيّر الخط للعربي.', 'error');
+      if (!studentId || studentId.length !== REQUIRED_ID_LEN) {
+        return showMessage(`من فضلك اكتب الكود الجامعي (ID) مكون من ${REQUIRED_ID_LEN} أرقام بالظبط.`, 'error');
       }
 
-      const localDigits = phoneInput.value.replace(/\D/g, '').replace(/^0+/, '');
-      if (localDigits.length < 7 || localDigits.length > 13) {
-        return showMessage('من فضلك اكتب رقم واتساب صحيح (بدون مسافات أو رموز).', 'error');
+      const rule = getPhoneRule();
+      const rawDigits = phoneInput.value.replace(/\D/g, '');
+      const localDigits = rawDigits.replace(/^0+/, '');
+      if (localDigits.length < rule.min || localDigits.length > rule.max) {
+        return showMessage(`من فضلك اكتب رقم واتساب صحيح لـ ${rule.name}.`, 'error');
       }
       const fullPhone = countryCode.value + localDigits;
-
-      const confirmed = confirm(
-        `تأكيد بيانات الطلب:\n\n` +
-        `• الاسم: ${name}\n` +
-        `• الخط: ${fontLabel}\n` +
-        `• رقم الواتساب: ${fullPhone}\n\n` +
-        `تنبيه: لا يمكن التسجيل بنفس الرقم أو التعديل بعد الإرسال.\nهل تريد المتابعة؟`
-      );
-      if (!confirmed) return;
 
       renderCanvas();
       const imageBase64 = canvas.toDataURL('image/png');
       const safeName = name.replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
-      const filename = `${safeName}_${fullPhone.replace('+', '')}.png`;
+      const filename = `${safeName}_${studentId}.png`;
+
+      pendingPayload = {
+        name,
+        studentId,
+        phone: fullPhone,
+        font: fontLabel,
+        threadName: 'أبيض',
+        icon: 'بدون',
+        filename,
+        imageBase64
+      };
+
+      mName.textContent = name;
+      mFont.textContent = fontLabel;
+      mId.textContent = studentId;
+      mPhone.textContent = fullPhone;
+      clearMessage();
+      confirmModal.classList.add('show');
+    });
+
+    cancelModalBtn.addEventListener('click', () => {
+      confirmModal.classList.remove('show');
+      pendingPayload = null;
+    });
+
+    confirmSendBtn.addEventListener('click', async () => {
+      if (!pendingPayload) return;
+      confirmModal.classList.remove('show');
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'جاري الإرسال...';
@@ -330,24 +656,21 @@
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            name,
-            phone: fullPhone,
-            font: fontLabel,
-            threadName: 'أبيض',
-            icon: 'بدون',
-            filename,
-            imageBase64
-          })
+          body: JSON.stringify(pendingPayload)
         });
 
         const data = await res.json();
 
         if (data.status === 'duplicate') {
-          showMessage('رقم الواتساب ده مسجل بالفعل! لا يمكن التسجيل بنفس الرقم مرتين.', 'error');
+          if (data.field === 'id') {
+            showMessage('الكود الجامعي (ID) ده مسجل بالفعل! لا يمكن التسجيل بنفس الـ ID مرتين.', 'error');
+          } else {
+            showMessage('رقم الواتساب ده مسجل بالفعل! لا يمكن التسجيل بنفس الرقم مرتين.', 'error');
+          }
         } else if (data.status === 'success') {
           showMessage('تم إرسال طلبك بنجاح! شكراً لك.', 'success');
           nameInput.value = '';
+          studentIdInput.value = '';
           phoneInput.value = '';
           updateCounter();
           renderCanvas();
@@ -357,8 +680,9 @@
       } catch (err) {
         showMessage('تعذر الاتصال بالسيرفر، تأكد من اتصال الإنترنت وحاول مرة أخرى.', 'error');
       } finally {
+        pendingPayload = null;
         submitBtn.disabled = false;
-        submitBtn.textContent = 'تأكيد وإرسال الطلب';
+        submitBtn.textContent = 'مراجعة وتأكيد الطلب';
       }
     });
   </script>
